@@ -18,10 +18,10 @@ if [ ! -x /usr/local/bin/firefox ]; then
   $SUDO ln -sf /home/vscode/firefox/firefox /usr/local/bin/firefox
 fi
 
-# 3. VNC password
+# 3. VNC password (non-interactive)
 mkdir -p "$HOME/.vnc"
 if [ ! -f "$HOME/.vnc/passwd" ]; then
-  printf 'desktop\ndesktop\nn\n' | vncpasswd
+  printf 'desktop' | vncpasswd -f > "$HOME/.vnc/passwd"
 fi
 
 # 4. XFCE startup
