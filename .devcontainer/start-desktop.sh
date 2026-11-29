@@ -40,8 +40,8 @@ vncserver -kill :1 >/dev/null 2>&1 || true
 rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
 vncserver :1 -geometry 1366x768 -depth 24
 
-# 6. Start noVNC web proxy
-nohup websockify --web=/usr/share/novnc/ 6080 127.0.0.1:5901 >/tmp/novnc.log 2>&1 &
+# 6. Start noVNC web proxy detached (survives terminal close)
+setsid nohup websockify --web=/usr/share/novnc/ 6080 127.0.0.1:5901 >/tmp/novnc.log 2>&1 < /dev/null &
 
 # 7. Firefox desktop shortcut
 mkdir -p "$HOME/Desktop"
